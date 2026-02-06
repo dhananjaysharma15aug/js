@@ -1,0 +1,98 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1f1c2c, #928dab);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+}
+
+/* Game Box */
+.game-container {
+  width: 360px;
+  background: rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(12px);
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 10px 35px rgba(0, 0, 0, 0.4);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  text-align: center;
+}
+
+/* Title */
+.game-container h1 {
+  font-size: 24px;
+}
+
+.subtitle {
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Input */
+.guess-form {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.guess-input {
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  outline: none;
+  text-align: center;
+  font-size: 16px;
+}
+
+/* Button */
+.guess-btn {
+  padding: 12px;
+  border-radius: 6px;
+  border: none;
+  background: linear-gradient(135deg, #ff512f, #dd2476);
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.guess-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 5px 15px rgba(255, 81, 47, 0.5);
+}
+
+/* Result Box */
+.result-box {
+  background: rgba(0, 0, 0, 0.35);
+  padding: 15px;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.previous span {
+  color: #ffd166;
+  font-weight: bold;
+}
+
+.remaining span {
+  color: #4ade80;
+  font-weight: bold;
+}
+
+.message {
+  margin-top: 5px;
+  font-weight: 500;
+  color: #a5f3fc;
+}

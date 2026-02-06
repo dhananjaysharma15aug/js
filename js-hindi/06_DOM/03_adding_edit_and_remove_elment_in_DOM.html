@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM3</title>
+</head>
+<body style="background-color: rgb(25, 24, 24); color:aliceblue">
+    <ul class = "language">
+      <li>Javascript</li>
+    </ul>
+</body>
+<script>
+
+  //TO ADD NEW ITEM IN THE LIST 
+
+
+  //FIRST WE CREATE AN HTML li ELEMENT TO ADD IN THE HTML DOCUMENT
+    //const li = document.createElement('li');
+
+  //NOW WE PUT THE ACTUALL TEXT TO BE SHOWN IN THE  HTML ELEMENT li
+    //li.innerHTML = "python";
+
+  //WE SELECT EXISTING ul PRESENT IN THE HTML DOCUMENT
+    //const list = document.querySelector('.language');
+
+  //WE APPEND THE li AS THE CHILD TO INSERT IT INSIDE THE ul
+    //list.appendChild(li);
+
+ //DOING THIS AGAIN AND AGAIN WHENEVER THE NEW ELMENT IS TO BE ADDED CAN BE AN TEDIOUS TASK SO WE CAN CREATE AN METHOD THAT TAKES THE LANGUAGE NAME AS AN INPUT OR PARAMETER AND ADDS IT INTO THE ul OF THE HTML DOCUMENT
+
+  //fucntion to add the language in the list
+  function addLanguage(langName){
+    const li = document.createElement('li');
+    li.innerHTML = `${langName}`;
+    document.querySelector('.language').appendChild(li);
+  }
+    addLanguage('java');
+    addLanguage('typescript');
+
+    //THIS IS THE CORRECT METHOD BUT EVERY TIME THIS METHOD IS CALLED IT HAS TO TRAVERSE WHOLE DOM TREE BECAUSE IT USED .innerHTML TO INSERT THE textNode WHICH IS NOT EFFICIENT
+
+    function optimizedAddLanguage(langName){
+      //FIRST WE CREATE AN HTML li ELEMENT TO ADD IN THE HTML DOCUMENT
+    const li = document.createElement('li');
+
+    //creating the textNode to be added in the list
+    const textToBeAdded = document.createTextNode(langName);
+
+    //inserting the textNode in the li element
+    li.appendChild(textToBeAdded);
+    //by making an textNode and using .appendChild to insert it in li will not make the function to traversee whole tree hence efficient
+
+    //WE SELECT EXISTING ul PRESENT IN THE HTML DOCUMENT THEN WE APPEND THE li AS THE CHILD TO INSERT IT INSIDE THE ul
+    document.querySelector('.language').appendChild(li);
+    }
+
+    optimizedAddLanguage('python');
+
+
+
+    //EDIT
+
+    const langSelected = document.querySelector('li:nth-child(2)'); // selects second child which is java
+
+    langSelected.innerHTML = "react"; // this changes the content inside the current li
+
+    //or we can create a whole new element li and replace it with the current li which is second li that is java
+
+    const newLi = document.createElement('li');
+    newLi.appendChild(document.createTextNode('reacttt'));
+
+    //replacing current element li with newLi
+
+    langSelected.replaceWith(newLi); // this changes whole li element with the newly name newLi element
+
+   
+   //OR we can jsut give the outerHTML means write the element like
+
+    const langSelected1 = document.querySelector('li:nth-child(4)'); // selects fourth child which is python
+
+   langSelected1.outerHTML = '<li>changed by outer html</li>'; //put newLi insted of langSelected1 to seee the change in 2nd li
+
+   
+
+  //NOW WE CAN ALSO PUT IT INTO A FUNCTION
+
+   function editLanguage(num,langName){
+     const langSelected = document.querySelector(`li:nth-child(${num})`);
+
+     const newLi = document.createElement('li');
+
+     newLi.appendChild(document.createTextNode(`${langName}`));
+
+     langSelected.replaceWith(newLi);
+     }
+
+editLanguage(1,"replaced language")
+
+//REMOVE - uses remove()
+
+function removeFromList(num){
+const langToBeRemoved = document.querySelector(`li:nth-child(${num})`);
+
+langToBeRemoved.remove();
+}
+
+removeFromList(4);
+removeFromList(3);
+
+
+</script>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM2</title>
+</head>
+<body style="background-color:rgb(19, 20, 19);
+             color: aliceblue;">
+  
+</body>
+<script>
+  //creating an element
+  
+  const div = document.createElement('div');
+  console.log(div);
+  //<div></div>
+
+  //setting attributes of the elements
+  div.className="main";
+  div.id="myId";
+  div.title="cresting elements";
+  div.year="2nd"; //dosn't worked as it is not an builtin html attribute
+  //setting custom attributes - we use .setAttribute method
+  div.setAttribute("rollNo.","16");
+  div.setAttribute("year.","2nd");
+
+  //<div class="main" id="myId" title="cresting elements" rollno.="16" year.="2nd"></div>
+
+  //.style method can be used to give style dynamically
+  div.style.backgroundColor="green";
+  div.style.padding="12px";
+
+  //TO ENTER THE TEXT IN THE HTML
+  div.innerText = "hello this is dynamically inserted text";
+
+  //ANOTHER METHOD TO INSERT TEXT
+
+  //const addText = document.createTextNode("hello this is dynamically genrated text");
+
+  //div.appendChild(addText);
+
+  //now to put this dynamically created div inside our web page or document
+  document.body.appendChild(div);
+
+</script>
+</html>

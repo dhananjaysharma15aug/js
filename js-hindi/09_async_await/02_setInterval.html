@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+  <h1>Hello</h1>
+  <button id="start">start</button>
+  <button id="stop">stop</button>
+  <script>
+    //interval is used tobrepeat some line of code again and again but till in an intervel of given time means by waiting for some specified time in between of  running that code again
+     let val = 1;
+     const incrementVal1 = () => console.log(val++);
+
+     const incrementVal2 = (str) => console.log(str,val++);
+   
+    //setInterval(incrementVal1,3000);//continueslly print 1 2 3 ... in console by waiting 3 sec in between
+
+    
+    //you can also pass 3rd parameter in it like
+   //const Interval = setInterval(incrementVal2,3000,"hi");//hi 1,hi 2,hi 3,...
+
+  const intetvalId="";
+
+  const Interval = () => {
+    intervalId = setInterval(incrementVal2,1500,"hi");
+  };
+
+  const start = document.getElementById('start');
+  start.addEventListener('click',function(){
+   Interval();
+  });
+ 
+ //just like clearTimeout for setTimeout() we have clearInterval for interval()
+
+ const stop = document.getElementBId('stop');
+ stop.addEventListener('click',()=>{
+    clearInterval(intervalId);
+ })
+
+  </script>
+</body>
+</html>

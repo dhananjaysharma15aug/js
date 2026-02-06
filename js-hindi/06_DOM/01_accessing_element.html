@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DOM1</title>
+</head>
+  <style>
+     body{
+       background-color: rgb(19, 20, 19);
+       color: aliceblue;
+     }
+  </style>
+<body>
+  
+  <div class="week">
+    <div class="day">monday</div>
+    <div class="day">tuesday</div>
+    <div class="day">wednesday</div>
+    <div class="day">thursday</div>
+    <div class="day">friday</div>
+    <div class="day">saturday</div>
+    <div class="day">sunday</div>
+  </div>
+</body>
+<script>
+ const parent = document.querySelector('.week');
+ console.log(parent);//prints the whole element as an html elemet on to the console of web browser
+console.log(parent.children);//it returnes an HTMLCllection which not array but very simillae to arrays
+
+ //to access first child
+ console.log(parent.children[0]);//<div class="day">monday</div>
+
+  console.log(parent.children[0].innerHTML);//monday innerHTML retrns content in html
+
+  //to print all the childreens
+  for(let i=0;i<parent.children.length;i++){
+ console.log(parent.children[i].innerHTML);
+ parent.children[i].style.color = "orange";
+
+  }/*monday
+     tuesday
+     wednesday
+     thursday
+     friday
+     saturday
+     sunday*/
+
+console.log(parent.firstElementChild);//to access the first child element of tbe parent
+console.log(parent.lastElementChild);//to access the last child element of parent
+
+const day1 = document.querySelector('.day');//not querySelectotAll so dosn't selects all the element with class day instead selects first elemet with class day
+
+//ACCESSING PARENT AND SIBLIBG - lets say you already have access of a child node then using .parentElement and .nextElementSiblibg methods you can access it's parentElement and consecutive sibling
+
+console.log(day1.parentElement);//<div class="week">...</div>
+console.log(day1.nextElementSibling);//<div class="day" style="color: "orange;">tuesdau</div>
+
+</script>
+</html>

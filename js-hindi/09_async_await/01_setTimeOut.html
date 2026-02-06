@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>asynce await</title>
+</head>
+<body>
+   <h1>Hello</h1>
+   <button type="button" id="stop">stop</button>
+   <script>
+
+    //used to run the code inside it,s call back funcrion after a period of given delay or time
+    setTimeout(function(){
+      console.log("hello how are you");
+    },7000)
+    
+    const delayedFunc1 = setTimeout(function(){ document.querySelector( 'h1').innerHTML = 'how are you today'},3000);
+    
+    const changeH1 = function() { document.querySelector('h1 ').innerHTML = "hope you'r doing well"}
+
+    const delayedFunc2 = setTimeout(changeH1,5000);
+
+  //if we want to stop this dynamically we have function clearTimeout()
+
+  const stop = document.querySelector('#stop');
+  stop.addEventListener('click',function(){
+    clearTimeout(delayedFunc1);
+  });
+ // if stop button is pressed before delayedFunc1 invoked means before 3 seconds of entering the page it will stop and only delayedFunc2 will run
+   </script>
+</body>
+</html>
